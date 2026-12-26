@@ -127,3 +127,17 @@ p, li, button { font-size: 1.06rem; }
   from { transform: rotate(0deg) translateY(calc(-1 * min(320px,72vw) * .57)) rotate(0deg); }
   to { transform: rotate(360deg) translateY(calc(-1 * min(320px,72vw) * .57)) rotate(-360deg); }
 }
+
+/* Plain red Mars, no stripes */
+.planet {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,214,170,.9), transparent 34%),
+    radial-gradient(circle at 68% 64%, rgba(96,28,8,.75), transparent 44%),
+    radial-gradient(circle at 45% 80%, rgba(255,130,70,.55), transparent 40%),
+    linear-gradient(145deg, #e88a4f, #c1441e 52%, #6e2410);
+  background-size: 100% 100%;
+}
+@keyframes planetDriftBig {
+  0%,100% { transform: translate(0,0) rotate(-2deg) scale(1); box-shadow: inset -42px -30px 70px rgba(0,0,0,.55), 0 0 70px rgba(255,107,53,.35); }
+  50% { transform: translate(-34px,-42px) rotate(2deg) scale(1.05); box-shadow: inset -42px -30px 70px rgba(0,0,0,.55), 0 0 130px rgba(255,140,60,.65); }
+}
