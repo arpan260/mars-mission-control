@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        void: '#05070f',
-        panel: '#0d1326',
+        void: '#1a0f1e',
+        panel: '#2a1830',
         mars: '#ff6b35',
         ember: '#ffb347',
         ice: '#9be7ff',
       },
       fontFamily: {
-        display: ['"Segoe UI"', 'system-ui', 'sans-serif'],
+        display: ['Rajdhani', '"Segoe UI"', 'sans-serif'], orbitron: ['Orbitron', 'sans-serif'],
         mono: ['"Cascadia Code"', 'Consolas', 'monospace'],
       },
     },

@@ -54,6 +54,15 @@ export default function App() {
   const t = useTelemetry();
   const [alertsOn, setAlertsOn] = useState(true);
   const [selectedCrew, setSelectedCrew] = useState(crew[0]);
+  const [quests, setQuests] = useState([
+    { id: 1, title: 'Repair the solar array', xp: 120, done: true, icon: '☀️' },
+    { id: 2, title: 'Survey Valles Marineris', xp: 250, done: false, icon: '🛰️' },
+    { id: 3, title: 'Grow the first Martian tomato', xp: 180, done: false, icon: '🍅' },
+    { id: 4, title: 'Decode the signal from Phobos', xp: 400, done: false, icon: '📡' },
+  ]);
+  const [roverX, setRoverX] = useState(0);
+  const xpTotal = quests.filter((q) => q.done).reduce((a, q) => a + q.xp, 0);
+  const level = 1 + Math.floor(xpTotal / 300);
   const bars = [42, 58, 51, 70, 64, 82, 76, 90, 84, 96, 88, 100];
 
   return (
@@ -179,6 +188,54 @@ export default function App() {
             </li>
           ))}
         </ol>
+      </section>
+
+
+      <section className="relative mx-auto max-w-6xl px-5 pb-20" aria-labelledby="quests-title">
+        <h2 id="quests-title" className="font-mono text-sm uppercase tracking-[0.35em] text-ember">Mission quests · RPG mode</h2>
+        <div className="scan mt-5 rounded-3xl border border-ember/40 bg-panel/85 p-6 backdrop-blur">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xl font-bold">Commander level {level}</p>
+            <p className="font-mono text-ice">{xpTotal} XP <span className="blinkdot">●</span> LIVE</p>
+          </div>
+          <div className="mt-3 h-4 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={xpTotal % 300} aria-valuemin="0" aria-valuemax="300" aria-label="Experience progress">
+            <div className="xpbar h-full rounded-full bg-gradient-to-r from-mars via-ember to-yellow-300" style={{ width: `${((xpTotal % 300) / 300) * 100}%` }} />
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {quests.map((q) => (
+              <button key={q.id} type="button" aria-pressed={q.done}
+                onClick={() => setQuests((qs) => qs.map((x) => x.id === q.id ? { ...x, done: !x.done } : x))}
+                className={`quest-card rounded-2xl border p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-ice ${q.done ? 'border-emerald-400/60 bg-emerald-400/15' : 'border-white/15 bg-white/5'}`}>
+                <span className="text-3xl" aria-hidden="true">{q.icon}</span>
+                <span className="mt-2 block font-bold">{q.title}</span>
+                <span className="mt-1 block font-mono text-sm text-ember">+{q.xp} XP · {q.done ? 'COMPLETE ✓' : 'Tap to complete'}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-3xl border border-white/15 bg-panel/85 p-6 backdrop-blur">
+            <h3 className="text-lg font-bold">Rover control</h3>
+            <p className="mt-1 text-slate-300">Drive Ares Rover-1 across the regolith.</p>
+            <div className="relative mt-6 h-24 overflow-hidden rounded-2xl bg-gradient-to-b from-[#3b1d4d] to-[#8a3b26]">
+              <span className="rover absolute bottom-3 text-5xl" style={{ transform: `translateX(${roverX}px)` }} role="img" aria-label="Mars rover">🤖</span>
+            </div>
+            <div className="mt-4 flex gap-3">
+              <button type="button" onClick={() => setRoverX((x) => Math.max(0, x - 60))} className="rounded-full border border-ice/50 px-5 py-2 font-mono text-ice hover:bg-ice/10">← Reverse</button>
+              <button type="button" onClick={() => setRoverX((x) => Math.min(420, x + 60))} className="rounded-full bg-mars px-5 py-2 font-mono font-bold text-white hover:opacity-90">Drive →</button>
+            </div>
+          </div>
+          <div className="rounded-3xl border border-white/15 bg-panel/85 p-6 backdrop-blur" aria-live="polite">
+            <h3 className="text-lg font-bold">Live mission log</h3>
+            <ul className="mt-4 space-y-3 font-mono text-sm text-slate-200">
+              <li>▸ Sol 640 · Greenhouse humidity stable at 71%</li>
+              <li>▸ Sol 640 · Rover-1 battery at {Math.max(38, 96 - Math.round(roverX / 10))}%</li>
+              <li>▸ Sol 640 · Dust storm forecast: clear for 3 sols</li>
+              <li>▸ Sol 639 · Crew movie night: voted “The Martian” again</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <footer className="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500">

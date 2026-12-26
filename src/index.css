@@ -53,3 +53,19 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+body {
+  background: linear-gradient(180deg, #2b1535 0%, #4a1f3d 34%, #7a2e35 62%, #b5502f 100%);
+  background-attachment: fixed;
+}
+h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 0.02em; }
+p, li, button { font-size: 1.06rem; }
+.quest-card { transition: transform .35s ease, box-shadow .35s ease; }
+.quest-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 18px 44px rgba(255,107,53,.35); }
+.scan { position: relative; overflow: hidden; }
+.scan::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 0%,rgba(155,231,255,.14) 50%,transparent 100%); animation: scanmove 4.5s linear infinite; pointer-events:none; }
+@keyframes scanmove { from { transform: translateY(-100%);} to { transform: translateY(100%);} }
+.xpbar { transition: width 1s cubic-bezier(.22,1,.36,1); }
+.blinkdot { animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.rover { transition: transform .8s cubic-bezier(.22,1,.36,1); display:inline-block; }
