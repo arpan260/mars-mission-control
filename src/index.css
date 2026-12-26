@@ -69,3 +69,35 @@ p, li, button { font-size: 1.06rem; }
 .blinkdot { animation: blink 1.2s steps(2) infinite; }
 @keyframes blink { 50% { opacity: .15; } }
 .rover { transition: transform .8s cubic-bezier(.22,1,.36,1); display:inline-block; }
+
+/* Slow drifting planet + living starfield */
+.planet {
+  animation: planetDrift 18s ease-in-out infinite;
+  background-size: 160% 160%, 150% 150%, 140% 140%, 100% 100%;
+}
+@keyframes planetDrift {
+  0%, 100% { transform: translate(0, 0) rotate(-1.5deg) scale(1); background-position: 0% 0%, 100% 100%, 50% 100%, 0 0; }
+  25% { transform: translate(14px, -18px) rotate(0deg) scale(1.02); }
+  50% { transform: translate(-10px, -26px) rotate(1.5deg) scale(1.03); background-position: 30% 20%, 70% 80%, 60% 90%, 0 0; }
+  75% { transform: translate(-18px, -10px) rotate(0deg) scale(1.01); }
+}
+.stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 18% 72%, #ffe9a8 50%, transparent 51%),
+    radial-gradient(2px 2px at 28% 34%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 88%, #9be7ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 47% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 56%, #ffd6a5 50%, transparent 51%),
+    radial-gradient(2px 2px at 66% 26%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 74% 80%, #9be7ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 84% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 16%, #ffe9a8 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 95% 68%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 5% 52%, #fff 50%, transparent 51%);
+  animation: starDrift 60s linear infinite, twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes starDrift {
+  from { background-position: 0 0; }
+  to { background-position: 120px 60px; }
+}
