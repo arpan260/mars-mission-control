@@ -141,3 +141,10 @@ p, li, button { font-size: 1.06rem; }
   0%,100% { transform: translate(0,0) rotate(-2deg) scale(1); box-shadow: inset -42px -30px 70px rgba(0,0,0,.55), 0 0 70px rgba(255,107,53,.35); }
   50% { transform: translate(-34px,-42px) rotate(2deg) scale(1.05); box-shadow: inset -42px -30px 70px rgba(0,0,0,.55), 0 0 130px rgba(255,140,60,.65); }
 }
+
+/* Real Mars photograph (OSIRIS true-colour image, ESA/NASA via Wikimedia Commons) */
+.planet {
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/960px-OSIRIS_Mars_true_color.jpg');
+  background-size: cover;
+  background-position: center;
+}
