@@ -46,13 +46,7 @@ body {
   50% { transform: translateY(-16px) rotate(1deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+
 
 body {
   background: linear-gradient(180deg, #2b1535 0%, #4a1f3d 34%, #7a2e35 62%, #b5502f 100%);
