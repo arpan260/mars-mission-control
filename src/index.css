@@ -101,3 +101,35 @@ p, li, button { font-size: 1.06rem; }
   from { background-position: 0 0; }
   to { background-position: 120px 60px; }
 }
+
+/* Obvious planet motion: drift + rotating surface + orbiting moon */
+.planet {
+  position: relative;
+  animation: planetDriftBig 9s ease-in-out infinite;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255,235,200,.95), transparent 32%),
+    radial-gradient(circle at 70% 65%, rgba(80,20,5,.8), transparent 45%),
+    repeating-linear-gradient(115deg, rgba(255,170,110,.35) 0 18px, rgba(180,60,20,.35) 18px 36px, rgba(255,120,60,.25) 36px 54px),
+    linear-gradient(145deg, #ffb37a, #e85d2a 48%, #7c2d12);
+  background-size: 100% 100%, 100% 100%, 220% 220%, 100% 100%;
+}
+@keyframes planetDriftBig {
+  0%,100% { transform: translate(0,0) rotate(-2deg) scale(1); background-position: 0 0,0 0,0% 0%,0 0; box-shadow: inset -42px -30px 70px rgba(0,0,0,.55), 0 0 70px rgba(255,107,53,.35); }
+  50% { transform: translate(-34px,-42px) rotate(2deg) scale(1.05); background-position: 0 0,0 0,100% 60%,0 0; box-shadow: inset -42px -30px 70px rgba(0,0,0,.55), 0 0 130px rgba(255,140,60,.65); }
+}
+.planet::before {
+  content:''; position:absolute; inset:-14%; border:2px dashed rgba(155,231,255,.45); border-radius:50%;
+  animation: orbitSpin 14s linear infinite;
+}
+.planet::after {
+  content:''; position:absolute; top:-9%; left:50%; width:26px; height:26px; margin-left:-13px; border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #b8c4d4 55%, #5b6b82);
+  box-shadow: 0 0 18px rgba(200,225,255,.8);
+  transform-origin: 13px calc(50% + 0px);
+  animation: moonOrbit 14s linear infinite;
+}
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+@keyframes moonOrbit {
+  from { transform: rotate(0deg) translateY(calc(-1 * min(320px,72vw) * .57)) rotate(0deg); }
+  to { transform: rotate(360deg) translateY(calc(-1 * min(320px,72vw) * .57)) rotate(-360deg); }
+}
