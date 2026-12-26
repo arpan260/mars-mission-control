@@ -16,3 +16,5 @@ npm run dev
 ```bash
 npm run build
 ```
+
+Updated: brighter Mars-dawn theme, Orbitron/Rajdhani fonts, RPG quests, rover control and live mission log.
